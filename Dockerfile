@@ -45,8 +45,7 @@ RUN set -eux; \
     sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen; \
     locale-gen; \
     echo "allowed_users=anybody" > /etc/X11/Xwrapper.config; \
-    sed -i -E 's/^[;#]?port=.*/port=3389/'      /etc/xrdp/xrdp.ini; \
-    sed -i -E 's/^[;#]?address=.*/address=0.0.0.0/' /etc/xrdp/xrdp.ini; \
+    sed -i -E '1,/^\[Logging\]/{s/^[;#]?port=.*/port=3389/}' /etc/xrdp/xrdp.ini; \
     sed -i -E 's/^[;#]?max_bpp=.*/max_bpp=32/'  /etc/xrdp/xrdp.ini; \
     sed -i -E 's/^[;#]?use_fastpath=.*/use_fastpath=both/' /etc/xrdp/xrdp.ini; \
     sed -i -E 's/^[;#]?bulk_compression=.*/bulk_compression=true/' /etc/xrdp/xrdp.ini; \

@@ -27,7 +27,7 @@ fi
 
 # --- Đổi cổng RDP nếu cần ---
 if [ "$RDP_PORT" != "3389" ]; then
-    sed -i -E "s/^port=.*/port=${RDP_PORT}/" /etc/xrdp/xrdp.ini
+    sed -i -E "1,/^\[Logging\]/{s/^port=.*/port=${RDP_PORT}/}" /etc/xrdp/xrdp.ini
 fi
 
 mkdir -p /run/xrdp /var/log/xrdp /home/"$RDP_USER"/.config
