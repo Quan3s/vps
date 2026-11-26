@@ -22,9 +22,9 @@ Xem `env.example`. Tối thiểu nên đặt:
 
 | Biến | Ý nghĩa |
 |---|---|
-| `RDP_USER` | Tên đăng nhập RDP (mặc định `user`) |
-| `RDP_PASSWORD` | Mật khẩu RDP. **Để trống** → tự tạo random, in ra Deploy Logs |
-| `ROOT_PASSWORD` | Tuỳ chọn, mật khẩu root |
+| `RDP_USER` | Tên đăng nhập RDP (mặc định `root`) |
+| `RDP_PASSWORD` | Mật khẩu RDP (mặc định `root`). Để trống → tự tạo random, in ra Deploy Logs |
+| `ROOT_PASSWORD` | Mật khẩu root (mặc định `root`) |
 | `RDP_PORT` | Cổng xrdp trong container, mặc định `3389` |
 
 > Đặt mật khẩu trong Railway → Variables, không commit vào git.
@@ -36,7 +36,7 @@ Railway trả địa chỉ dạng `xxx.proxy.rlwy.net:<port>`.
 Kết nối bằng Windows Remote Desktop, macOS Windows App, hoặc FreeRDP:
 
 ```bash
-xfreerdp /v:xxx.proxy.rlwy.net:15140 /u:user /p:<password> \
+xfreerdp /v:xxx.proxy.rlwy.net:15140 /u:root /p:root \
          /size:1440x900 /bpp:32 /gfx /clipboard
 ```
 
@@ -72,5 +72,5 @@ Dù chỉ có TCP, vẫn cải thiện đáng kể:
 
 ## 4. Lưu ý
 
-- TCP proxy là public: **luôn đặt mật khẩu mạnh**. Đừng để `RDP_PASSWORD` trống trên service public vì log sẽ in mật khẩu random.
+- Mặc định là `root/root` để tiện setup. Vì TCP proxy là public, **hãy đổi mật khẩu ngay** trong Railway Variables trước khi dùng thật (`RDP_PASSWORD`, `ROOT_PASSWORD`). Đừng để `RDP_PASSWORD` trống trên service public vì log sẽ in mật khẩu random.
 - `railway.toml` dùng Config as Code, Railway đã deprecate tính năng này từ **2026-12-01**. Nếu sau đó config không còn áp dụng, set builder/start command trong Dashboard hoặc chuyển sang `.railway/railway.ts`. Dockerfile vẫn là nguồn build chính nên service vẫn chạy bình thường.

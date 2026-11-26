@@ -30,8 +30,11 @@ if [ "$RDP_PORT" != "3389" ]; then
     sed -i -E "1,/^\[Logging\]/{s/^port=.*/port=${RDP_PORT}/}" /etc/xrdp/xrdp.ini
 fi
 
-mkdir -p /run/xrdp /var/log/xrdp /home/"$RDP_USER"/.config
-chown -R "$RDP_USER":"$RDP_USER" /home/"$RDP_USER"
+mkdir -p /run/xrdp /var/log/xrdp
+if [ "$RDP_USER" != "root" ]; then
+    mkdir -p "/home/$RDP_USER/.config"
+    chown -R "$RDP_USER":"$RDP_USER" "/home/$RDP_USER"
+fi
 
 # --- System bus ---
 mkdir -p /run/dbus

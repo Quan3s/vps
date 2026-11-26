@@ -6,9 +6,9 @@ LABEL org.opencontainers.image.description="Debian desktop with xrdp/RDP for Rai
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=Etc/UTC \
     LANG=en_US.UTF-8 \
-    RDP_USER=user \
-    RDP_PASSWORD="" \
-    ROOT_PASSWORD="" \
+    RDP_USER=root \
+    RDP_PASSWORD=root \
+    ROOT_PASSWORD=root \
     RDP_PORT=3389
 
 # Đặt 0 nếu không muốn cài Chromium (giảm dung lượng image)
